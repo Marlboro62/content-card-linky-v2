@@ -5,7 +5,7 @@ const html = LitElement.prototype.html;
 const css = LitElement.prototype.css;
 
 
-const CARD_VERSION = "0.3.2";
+const CARD_VERSION = "0.3.3";
 // Icône Linky : chemin HACS, remplaçable (page de démonstration)
 const LINKY_ICON = window.CONTENT_CARD_LINKY_CLASSIC_ICON || "/local/community/content-card-linky-v2/icons/linky.svg";
 // Type distinct de content-card-linky-v2, deja pris par la carte Linky New (ancien nom)
@@ -46,13 +46,16 @@ const ecoWattForecastValues = new Map([
   [3, "red"],
 ]);
 
-const tempoValues = new Map([
-  ["unknown", "grey"],
-  ["Inconnu", "grey"],
-  ["BLUE", "blue"],
-  ["WHITE", "white"],
-  ["RED", "red"],
-]);
+// Couleur Tempo depuis l'état d'un capteur : MyElectricalData (BLUE, WHITE, RED)
+// ou autres intégrations (Bleu, Blanc, Rouge…). Inconnu ou indisponible : gris.
+const tempoColors = {
+  blue: "blue", bleu: "blue",
+  white: "white", blanc: "white",
+  red: "red", rouge: "red",
+};
+function tempoColor(state) {
+  return tempoColors[String(state ?? "").trim().toLowerCase()] || "grey";
+}
 
 
 function hasConfigOrEntityChanged(element, changedProps) {
@@ -715,10 +718,18 @@ class ContentCardLinky extends LitElement {
 		`;   
   }
   
-  getTempoDateValue(tempoEntity) {
-	let tempoDate = new Date(tempoEntity.attributes["date"]);
-	let tempoValue = tempoEntity.state;
-    return [tempoDate, tempoValues.get(tempoValue), tempoValue];
+  // Date du jour Tempo : attribut "date" s'il est valide (MyElectricalData), sinon
+  // aujourd'hui + offset (0 pour J0, 1 pour J1), pour les intégrations qui ne le publient
+  // pas, comme EDF Tempo.
+  getTempoDateValue(tempoEntity, offset) {
+    const rawDate = tempoEntity.attributes?.date;
+    let tempoDate = rawDate ? new Date(rawDate) : new Date(NaN);
+    if (Number.isNaN(tempoDate.getTime())) {
+      tempoDate = new Date();
+      tempoDate.setDate(tempoDate.getDate() + offset);
+    }
+    const tempoValue = tempoEntity.state;
+    return [tempoDate, tempoColor(tempoValue), tempoValue];
   } 
   
   getTempoRemainingDays(tempoEntity) {
@@ -758,8 +769,8 @@ class ContentCardLinky extends LitElement {
       return html `Tempo: sensor 'info' indisponible ou incorrecte`;
     }
 
-    let [dateJ0, valueJ0, stateJ0] = this.getTempoDateValue(tempoJ0);
-	let [dateJ1, valueJ1, stateJ1] = this.getTempoDateValue(tempoJ1);
+    let [dateJ0, valueJ0, stateJ0] = this.getTempoDateValue(tempoJ0, 0);
+	let [dateJ1, valueJ1, stateJ1] = this.getTempoDateValue(tempoJ1, 1);
 	let [remainingRed, remainingWhite, remainingBlue] = this.getTempoRemainingDays(tempoInfo);
 
     return html`

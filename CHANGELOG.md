@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.3
+
+### Bug Fixes
+
+- Tempo : plus de « Invalid Date » avec les capteurs d'autres intégrations que MyElectricalData (EDF Tempo par exemple). Sans attribut `date`, la carte affiche aujourd'hui et demain, et reconnaît les couleurs en français (Bleu, Blanc, Rouge) comme en anglais (#2).
+
 ## 0.3.0
 
 Version stable : regroupe 0.3.0-beta et 0.3.0-beta.2. Notes complètes dans `.github/release-notes/v0.3.0.md` et sur la page de la release.
