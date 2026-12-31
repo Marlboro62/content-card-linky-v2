@@ -1,7 +1,6 @@
 # Carte Enedis Linky V2
 
 [![Release](https://img.shields.io/github/v/release/Marlboro62/content-card-linky-v2)](https://github.com/Marlboro62/content-card-linky-v2/releases)
-[![HACS Default](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://hacs.xyz/)
 [![Marketplace Default](https://img.shields.io/badge/Marketplace-Default-41BDF5.svg)](https://www.home-assistant.io/integrations/marketplace/)
 [![Licence](https://img.shields.io/github/license/Marlboro62/content-card-linky-v2)](LICENSE)
 [![Home Assistant 2024.1+](https://img.shields.io/badge/Home%20Assistant-2024.1%2B-41BDF5.svg)](https://www.home-assistant.io/)
@@ -41,14 +40,12 @@ Le détail complet est dans les [notes de la version 0.2.0](https://github.com/M
 
 ## Installation
 
-### Via HACS
+### Avec le Marketplace
 
-1. Dans HACS, cherchez **Carte Enedis Linky V2** et installez-la.
+1. Dans le **Marketplace** de Home Assistant (appelé HACS avant la version 2026.11), cherchez **Carte Enedis Linky V2** et installez-la.
 2. Faites Ctrl+F5 dans le navigateur.
 
-Si la carte n'apparaît pas encore dans la recherche de HACS, ajoutez le dépôt à la main : menu **⋮** → **Dépôts personnalisés**, adresse `https://github.com/Marlboro62/content-card-linky-v2`, type **Tableau de bord** (Dashboard), puis cherchez **Carte Enedis Linky V2**.
-
-Pour une version bêta, activez d'abord « Afficher les versions bêta » dans la fiche de la carte dans HACS.
+Pour une version bêta, activez d'abord « Afficher les versions bêta » dans la fiche de la carte dans le Marketplace.
 
 ### Manuellement
 
@@ -157,14 +154,14 @@ Cette carte reprend [content-card-linky](https://github.com/MyElectricalData/con
 
 ## Nom du projet et forks
 
-Ce dépôt est la seule source officielle de **Carte Enedis Linky V2** (releases, HACS, support),
+Ce dépôt est la seule source officielle de **Carte Enedis Linky V2** (releases, Marketplace, support),
 maintenu par [Marlboro62](https://github.com/Marlboro62).
 
 La licence MIT autorise à copier, modifier et redistribuer le code. Si vous publiez une version modifiée :
 
 - gardez les mentions de copyright du fichier [`LICENSE`](https://github.com/Marlboro62/content-card-linky-v2/blob/main/LICENSE) (© Nicolas Bourasseau et © Marlboro62) ;
 - **donnez-lui un autre nom** et d'autres types de carte (`custom:content-card-linky-classic` sont ceux de ce dépôt) :
-  Home Assistant ne peut pas charger deux cartes du même type, et personne ne doit confondre les deux versions dans HACS ;
+  Home Assistant ne peut pas charger deux cartes du même type, et personne ne doit confondre les deux versions dans le Marketplace ;
 - ne la présentez pas comme la version officielle et n'orientez pas vers ce dépôt les demandes
   de support qui concernent votre version.
 
